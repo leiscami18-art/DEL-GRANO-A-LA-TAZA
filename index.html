@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>CAFÉ — Del grano a la taza | El viaje del café</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ENCABEZADO / NAVEGACIÓN PRINCIPAL -->
+  <header class="site-header" id="header">
+    <div class="header-inner">
+
+      <a href="index.html" class="brand-logo" id="brand-logo" aria-label="Ir al inicio de CAFÉ">
+
+        <svg class="brand-bean" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M 6,16 C 6,7 13,3 20,4 C 27,5 29,13 28,19 C 26,26 20,29 13,28 C 7,27 6,22 6,16 Z" fill="#4E2E1F" />
+          <path d="M 10,7 C 14,12 18,17 21,25" stroke="#F5EFE6" stroke-width="2.4" stroke-linecap="round" fill="none" />
+        </svg>
+
+        <span class="brand-name">CAFÉ</span>
+      </a>
+
+      <!-- BOTÓN MENÚ HAMBURGUESA -->
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false"
+        aria-controls="main-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="main-menu" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link active" id="nav-inicio">INICIO</a></li>
+          <li><a href="html/pagina1.html" class="nav-link" id="nav-origen">ORIGEN</a></li>
+          <li><a href="html/pagina2.html" class="nav-link" id="nav-produccion">PRODUCCIÓN</a></li>
+          <li><a href="html/pagina3.html" class="nav-link" id="nav-viaje">VIAJE</a></li>
+          <li><a href="html/pagina4.html" class="nav-link" id="nav-presente">PRESENTE</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-right">
+        <span class="header-tagline">UN MUNDO EN UNA TAZA.</span>
+        <button class="search-btn" id="btn-search" aria-label="Buscar historias o contenido" type="button">
+
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+            <path d="M4 9h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9Z" />
+            <path d="M16 11h2a2.5 2.5 0 0 1 0 5h-3" />
+            <path d="M3 21h16" />
+            <path d="M8 6c-1-1 1-2 0-3" />
+            <path d="M12 6c-1-1 1-2 0-3" />
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main>
+
+    <!-- PORTADA: DEL GRANO A LA TAZA -->
+    <section class="hero-section" id="hero">
+      <div class="hero-container">
+        <div class="row align-items-center g-4">
+
+          <div class="col-lg-5 hero-text-col">
+            <h1 class="hero-title" id="hero-title">
+              DEL<br>
+              GRANO<br>
+              A LA TAZA
+            </h1>
+
+            <div class="hero-subtitle">EL VIAJE DEL CAFÉ</div>
+
+            <p class="hero-description">
+              Una historia de tierra, personas, culturas y momentos que se unen en una taza.
+            </p>
+
+            <a href="#historias" class="btn-explorar" id="btn-explorar">
+              <span>EXPLORAR EL RECORRIDO</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <!-- COLLAGE PRINCIPAL -->
+          <div class="col-lg-7 hero-visual-col">
+            <div class="collage-wrapper" id="hero-collage">
+
+              <img src="img/blue-stroke.png" alt="" class="collage-blue-block" aria-hidden="true">
+
+              <img src="img/botanical-branch.png" alt="Ilustración botánica de una rama de café"
+                class="collage-botanical" aria-hidden="true">
+
+              <div class="collage-cup-container">
+                <div class="cup-saucer-shadow" aria-hidden="true"></div>
+
+                <div class="cup-saucer-outer">
+                  <img src="img/hero-cup.jpg" alt="Taza de café espresso con crema servida en platillo de cerámica"
+                    class="collage-cup-img">
+                </div>
+              </div>
+
+              <div class="collage-tape-note" aria-hidden="true">
+                <span class="tape-text">
+                  MISMAS<br>
+                  HISTORIAS<br>
+                  DIFERENTES<br>
+                  LUGARES
+                </span>
+              </div>
+
+              <div class="collage-beans bean-group-1" aria-hidden="true">
+                <img src="img/coffee-bean.png.png" alt="" class="bean-item">
+                <img src="img/coffee-bean.png.png" alt="" class="bean-item">
+              </div>
+
+              <div class="collage-beans bean-group-2" aria-hidden="true">
+                <img src="img/coffee-bean.png.png" alt="" class="bean-item">
+                <img src="img/coffee-bean.png.png" alt="" class="bean-item">
+              </div>
+
+              <div class="collage-handwritten-badge" aria-hidden="true">
+                MÁS<br>
+                QUE UNA<br>
+                BEBIDA
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- TÍTULO DE LAS CUATRO HISTORIAS -->
+    <section class="section-stories" id="historias">
+      <div class="stories-divider">
+        <span class="divider-line"></span>
+        <h2 class="divider-title">UN RECORRIDO, CUATRO HISTORIAS</h2>
+        <span class="divider-line"></span>
+      </div>
+    </section>
+
+
+    <!-- TARJETAS DE NAVEGACIÓN -->
+    <section class="stories-grid" aria-label="Explorá las cuatro historias del café">
+      <div class="row g-4">
+
+        <!-- ORIGEN -->
+        <div class="col-12 col-sm-6 col-lg-3">
+          <a href="html/pagina1.html" class="story-card-link" id="link-card-origen"
+            aria-label="Leer historia 01: Origen">
+
+            <article class="story-card" id="card-origen">
+              <div class="card-meta">
+                <span class="card-number">01</span>
+                <span class="card-line"></span>
+              </div>
+
+              <h3 class="card-title">ORIGEN</h3>
+              <p class="card-subtitle">Las raíces del café</p>
+
+              <div class="card-image-wrap">
+                <div class="card-blue-accent accent-left" aria-hidden="true"></div>
+
+                <img src="img/card-origen.jpg" alt="Frutos maduros y cerezas de café en la planta" class="card-img"
+                  loading="lazy">
+              </div>
+
+              <div class="card-footer-action">
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </div>
+            </article>
+          </a>
+        </div>
+
+
+        <!-- PRODUCCIÓN -->
+        <div class="col-12 col-sm-6 col-lg-3">
+          <a href="html/pagina2.html" class="story-card-link" id="link-card-produccion"
+            aria-label="Leer historia 02: Producción">
+
+            <article class="story-card" id="card-produccion">
+              <div class="card-meta">
+                <span class="card-number">02</span>
+                <span class="card-line"></span>
+              </div>
+
+              <h3 class="card-title">PRODUCCIÓN</h3>
+              <p class="card-subtitle">Del fruto al grano</p>
+
+              <div class="card-image-wrap">
+                <div class="card-blue-accent accent-right" aria-hidden="true"></div>
+                <div class="card-sketch-hatch" aria-hidden="true"></div>
+
+                <img src="img/card-produccion.jpg" alt="Secado y selección artesanal de granos de café" class="card-img"
+                  loading="lazy">
+              </div>
+
+              <div class="card-footer-action">
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </div>
+            </article>
+          </a>
+        </div>
+
+
+        <!-- VIAJE -->
+        <div class="col-12 col-sm-6 col-lg-3">
+          <a href="html/pagina3.html" class="story-card-link" id="link-card-viaje" aria-label="Leer historia 03: Viaje">
+
+            <article class="story-card" id="card-viaje">
+              <div class="card-meta">
+                <span class="card-number">03</span>
+                <span class="card-line"></span>
+              </div>
+
+              <h3 class="card-title">VIAJE</h3>
+              <p class="card-subtitle">Un grano sin fronteras</p>
+
+              <div class="card-image-wrap">
+                <div class="card-blue-accent accent-bottom" aria-hidden="true"></div>
+
+                <img src="img/card-viaje.jpg" alt="Transporte de sacos de café hacia nuevos puertos y destinos"
+                  class="card-img" loading="lazy">
+              </div>
+
+              <div class="card-footer-action">
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </div>
+            </article>
+          </a>
+        </div>
+
+
+        <!-- PRESENTE -->
+        <div class="col-12 col-sm-6 col-lg-3">
+          <a href="html/pagina4.html" class="story-card-link" id="link-card-presente"
+            aria-label="Leer historia 04: Presente">
+
+            <article class="story-card" id="card-presente">
+              <div class="card-meta">
+                <span class="card-number">04</span>
+                <span class="card-line"></span>
+              </div>
+
+              <h3 class="card-title">PRESENTE</h3>
+              <p class="card-subtitle">El café hoy</p>
+
+              <div class="card-image-wrap">
+                <div class="card-blue-accent accent-top" aria-hidden="true"></div>
+
+                <img src="img/card-presente.jpg" alt="Taza de café preparada con arte latte contemporáneo"
+                  class="card-img" loading="lazy">
+              </div>
+
+              <div class="card-footer-action">
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </div>
+            </article>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER GENERAL -->
+  <footer class="site-footer">
+
+    <div class="footer-encabezado">
+      <span class="footer-linea-superior"></span>
+
+      <h2>CAFÉ</h2>
+
+      <p>UN MUNDO EN UNA TAZA</p>
+
+      <span class="footer-linea"></span>
+    </div>
+
+    <div class="footer-contenedor">
+
+      <!-- ILUSTRACIÓN BOTÁNICA -->
+      <div class="footer-ilustracion">
+        <img src="img/botanical-branch.png" alt="Ilustración botánica de una rama de café">
+      </div>
+
+      <!-- NAVEGACIÓN -->
+      <div class="footer-columna footer-navegacion">
+        <h3>NAVEGACIÓN</h3>
+
+        <a href="index.html">Inicio</a>
+        <a href="html/pagina1.html">Origen</a>
+        <a href="html/pagina2.html">Producción</a>
+        <a href="html/pagina3.html">Viaje</a>
+        <a href="html/pagina4.html">Presente</a>
+      </div>
+
+      <!-- CONTACTO -->
+      <div class="footer-columna footer-contacto">
+        <h3>CONTACTO</h3>
+
+        <p>
+          <span class="footer-icono" aria-hidden="true">⌖</span>
+          <span>Casa Ombú — Ruta 8, km 52,<br>Pilar, Buenos Aires</span>
+        </p>
+
+        <p>
+          <span class="footer-icono" aria-hidden="true">⌕</span>
+          <a href="tel:+5491145827631">+54 9 11 4582 7631</a>
+        </p>
+
+        <p>
+          <span class="footer-icono" aria-hidden="true">✉</span>
+          <a href="mailto:cejota@gmail.com">cejota@gmail.com</a>
+        </p>
+
+        <p>
+          <span class="footer-icono" aria-hidden="true">◎</span>
+          <a href="https://www.scejota.com.ar" target="_blank" rel="noopener noreferrer">www.scejota.com.ar</a>
+        </p>
+      </div>
+
+      <!-- REDES SOCIALES -->
+      <div class="footer-columna footer-redes">
+        <h3>SEGUINOS</h3>
+
+        <div class="footer-redes-links">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+
+      <!-- BANDA INFERIOR -->
+      <div class="footer-inferior">
+        <p>© 2026. Todos los derechos reservados.</p>
+
+        <div class="footer-frase">
+          <span></span>
+          <p>MÁS QUE UNA BEBIDA, UNA HISTORIA PARA EXPLORAR.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- BOOTSTRAP JAVASCRIPT -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
+    </script>
+
+  <!-- MENÚ HAMBURGUESA -->
+  <script>
+    const menuToggle = document.getElementById("menu-toggle");
+    const mainMenu = document.getElementById("main-menu");
+
+    menuToggle.addEventListener("click", function () {
+      const abierto = mainMenu.classList.toggle("is-open");
+
+      menuToggle.setAttribute("aria-expanded", abierto);
+      menuToggle.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+    });
+
+    mainMenu.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        mainMenu.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Abrir menú");
+      });
+    });
+  </script>
+
+</body>
+
+</html>

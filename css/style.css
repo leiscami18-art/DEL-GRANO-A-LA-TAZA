@@ -1,0 +1,3551 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap');
+
+/* ==========================================================================
+   TIPOGRAFÍAS Y FUENTES
+   ========================================================================== */
+
+/* Fuentes locales del proyecto */
+@font-face {
+    font-family: "Playfair Display";
+    src: url("font/PlayfairDisplay-VariableFont_wght.ttf");
+    font-weight: 100 900;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Playfair Display";
+    src: url("font/PlayfairDisplay-Italic-VariableFont_wght.ttf");
+    font-weight: 100 900;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: "Montserrat";
+    src: url("font/Montserrat-VariableFont_wght.ttf");
+    font-weight: 100 900;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Montserrat";
+    src: url("font/Montserrat-Italic-VariableFont_wght.ttf");
+    font-weight: 100 900;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: "Cormorant Italic";
+    src: url("font/Cormorant-Italic-VariableFont_wght.ttf");
+    font-weight: 300 700;
+    font-style: italic;
+}
+
+
+/* ==========================================================================
+   SISTEMA DE DISEÑO Y PALETA CROMÁTICA
+   ========================================================================== */
+:root {
+    --color-primario: #4E2E1F;
+    /* Café tostado profundo */
+    --color-primario-oscuro: #36170D;
+    /* Marrón espresso intenso para títulos */
+    --color-secundario: #F5EFE6;
+    /* Papel pergamino cálido de fondo */
+    --color-secundario-card: #FAF6F0;
+    /* Blanco roto apergaminado para tarjetas */
+    --color-acento: #1F49BC;
+    /* Azul cobalto */
+    --color-acento-hover: #173A96;
+    /* Azul para hover */
+    --color-kraft: #E4D5C3;
+    /* Papel kraft */
+    --color-texto-suave: #634F44;
+    /* Texto secundario */
+    --color-linea-separador: #D8CCC0;
+    /* Líneas divisorias */
+    --color-sombra: rgba(54, 23, 13, 0.08);
+
+    --font-heading: "Montserrat", sans-serif;
+    --font-serif: "Playfair Display", Georgia, serif;
+    --font-italic-accent: "Cormorant Italic", "Playfair Display", serif;
+    --font-body: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-handwritten: "Caveat", "Comic Sans MS", cursive;
+}
+
+/* ==========================================================================
+   RESET Y BASE GLOBAL
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--color-secundario);
+    background-image:
+        radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.45) 0%, transparent 40%),
+        radial-gradient(circle at 85% 60%, rgba(210, 195, 180, 0.15) 0%, transparent 45%);
+    background-attachment: fixed;
+    color: var(--color-primario);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Tipografías base */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-serif);
+    color: var(--color-primario-oscuro);
+    font-weight: 700;
+}
+
+p {
+    font-family: var(--font-body);
+    color: var(--color-texto-suave);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+/* ==========================================================================
+   ENCABEZADO / NAVBAR
+   ========================================================================== */
+.site-header {
+    padding: 1.75rem 2rem;
+    position: relative;
+    z-index: 100;
+}
+
+.header-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+/* Marca / Logotipo */
+/* Marca / Logotipo */
+.brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+}
+
+.brand-bean {
+    width: 32px;
+    height: 32px;
+    transform: rotate(-15deg);
+    transition: transform 0.3s ease;
+}
+
+.brand-logo:hover .brand-bean {
+    transform: rotate(10deg) scale(1.08);
+}
+
+.brand-name {
+    font-family: var(--font-heading);
+    font-size: 1.85rem;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    color: var(--color-primario-oscuro);
+    text-transform: uppercase;
+}
+
+/* Menú de Navegación */
+.main-nav {
+    display: flex;
+    align-items: center;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 2.2rem;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-link {
+    font-family: var(--font-heading);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: #6C5549;
+    text-transform: uppercase;
+    position: relative;
+    padding-bottom: 0.35rem;
+    transition: color 0.25s ease;
+}
+
+.nav-link:hover {
+    color: var(--color-primario-oscuro);
+}
+
+.nav-link.active {
+    color: var(--color-primario-oscuro);
+    font-weight: 800;
+}
+
+.nav-link.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--color-primario-oscuro);
+    border-radius: 1px;
+}
+
+/* Lado derecho del Header */
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+}
+
+.header-tagline {
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: #7A6559;
+    text-transform: uppercase;
+    border-left: 1px solid var(--color-linea-separador);
+    padding-left: 1.5rem;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.search-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--color-acento);
+    color: #ffffff;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(14, 71, 197, 0.3);
+    transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.search-btn:hover {
+    background-color: var(--color-acento-hover);
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 18px rgba(14, 71, 197, 0.4);
+}
+
+/* ==========================================================================
+   SECCIÓN HERO
+   ========================================================================== */
+.hero-section {
+    padding: 3rem 1.5rem 1rem;
+    position: relative;
+}
+
+.hero-container {
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+.hero-text-col {
+    padding-right: 2rem;
+    position: relative;
+    z-index: 10;
+}
+
+.hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(3.2rem, 5.8vw, 5.6rem);
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -0.015em;
+    color: var(--color-primario-oscuro);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+}
+
+.hero-subtitle {
+    font-family: var(--font-serif);
+    font-size: clamp(1.2rem, 1.8vw, 1.6rem);
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    color: var(--color-primario);
+    text-transform: uppercase;
+    margin-bottom: 1.6rem;
+    position: relative;
+    display: inline-block;
+}
+
+.hero-description {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.65;
+    color: var(--color-texto-suave);
+    max-width: 390px;
+    margin-bottom: 2.5rem;
+}
+
+/* Botón CTA Explorar el Recorrido */
+.btn-explorar {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    background-color: var(--color-acento);
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.9rem 2.1rem;
+    border-radius: 999px;
+    border: none;
+    box-shadow: 0 6px 18px rgba(14, 71, 197, 0.32);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-explorar:hover {
+    background-color: var(--color-acento-hover);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(14, 71, 197, 0.42);
+}
+
+.btn-arrow {
+    font-size: 1.15rem;
+    transition: transform 0.25s ease;
+    display: inline-block;
+}
+
+.btn-explorar:hover .btn-arrow {
+    transform: translateX(4px);
+}
+
+/* ==========================================================================
+   COMPOSICIÓN ARTÍSTICA HERO (COLLAGE MIXED-MEDIA)
+   ========================================================================== */
+.hero-visual-col {
+    position: relative;
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.collage-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    height: 390px;
+}
+
+/* 1. Bloque de pintura azul cobalto rasgado */
+.collage-blue-block {
+    position: absolute;
+    top: 30px;
+    right: 70px;
+    width: 250px;
+    height: 380px;
+    background: #0D4CD3;
+    background: linear-gradient(145deg, #1255E6 0%, #0A3FB5 100%);
+    transform: rotate(4deg);
+    border-radius: 4px;
+    clip-path: polygon(3% 2%, 97% 0%, 100% 98%, 95% 99%,
+            75% 98%, 55% 100%, 35% 97%, 15% 99%,
+            1% 96%, 3% 60%, 0% 30%);
+    box-shadow: 0 15px 35px rgba(13, 76, 211, 0.25);
+    z-index: 1;
+}
+
+/* 2. Ilustración botánica de rama de café */
+.collage-botanical {
+    position: absolute;
+    top: -30px;
+    left: 40px;
+    width: 320px;
+    height: 420px;
+    object-fit: contain;
+    z-index: 2;
+    pointer-events: none;
+    transform: rotate(-5deg);
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.06));
+}
+
+/* 3. Taza de café y platillo fotográfico */
+.collage-cup-container {
+    position: absolute;
+    top: 50px;
+    right: 55px;
+    width: 310px;
+    height: 310px;
+    z-index: 4;
+}
+
+.cup-saucer-shadow {
+    position: absolute;
+    inset: -15px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(40, 20, 10, 0.35) 0%, rgba(40, 20, 10, 0.08) 60%, transparent 80%);
+    transform: translate(15px, 20px);
+    filter: blur(14px);
+    z-index: 1;
+}
+
+.cup-saucer-outer {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    z-index: 2;
+    border: 9px solid #EFE8DD;
+    box-shadow:
+        0 18px 40px rgba(45, 20, 10, 0.28),
+        inset 0 0 20px rgba(0, 0, 0, 0.12);
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.collage-wrapper:hover .cup-saucer-outer {
+    transform: scale(1.02);
+}
+
+.collage-cup-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1.08);
+}
+
+/* 4. Cinta Kraft con nota manuscrita */
+.collage-tape-note {
+    position: absolute;
+    top: 45px;
+    right: 15px;
+    z-index: 5;
+    background-color: var(--color-kraft);
+    padding: 0.65rem 1rem;
+    transform: rotate(14deg);
+    box-shadow: 0 4px 12px rgba(60, 40, 30, 0.15);
+    border-left: 2px dashed rgba(160, 140, 120, 0.4);
+    border-right: 2px dashed rgba(160, 140, 120, 0.4);
+}
+
+.tape-text {
+    display: block;
+    font-family: var(--font-handwritten);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+    color: #38241B;
+    text-align: right;
+    text-transform: uppercase;
+}
+
+/* 5. Granos de café dispersos */
+.collage-beans {
+    position: absolute;
+    z-index: 6;
+}
+
+.bean-group-1 {
+    top: 285px;
+    left: 275px;
+    display: flex;
+    gap: 8px;
+    transform: rotate(-25deg);
+}
+
+.bean-group-2 {
+    top: 255px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transform: rotate(35deg);
+}
+
+.bean-item {
+    width: 32px;
+    height: 26px;
+    filter: drop-shadow(0 4px 6px rgba(30, 15, 8, 0.35));
+    transition: transform 0.3s ease;
+}
+
+.collage-wrapper:hover .bean-item {
+    transform: scale(1.08);
+}
+
+/* 6. Nota manuscrita "MÁS QUE UNA BEBIDA" */
+.collage-handwritten-badge {
+    position: absolute;
+    top: 325px;
+    left: 105px;
+    font-family: var(--font-handwritten);
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 0.95;
+    color: #351C13;
+    transform: rotate(-12deg);
+    z-index: 7;
+    letter-spacing: 0.02em;
+    text-align: center;
+}
+
+/* 7. Sello circular "CAFÉ / CULTURA / PERSONAS / MOMENTOS" */
+.collage-stamp {
+    display: none;
+}
+
+.collage-stamp:hover {
+    transform: rotate(15deg) scale(1.05);
+}
+
+.stamp-img {
+    width: 100%;
+    height: 100%;
+}
+
+/* ==========================================================================
+   SEPARADOR EDITORIAL: UN RECORRIDO, CUATRO HISTORIAS
+   ========================================================================== */
+.section-stories {
+    padding: 0 1.5rem;
+    margin-top: 0;
+}
+
+.stories-divider {
+    max-width: 1320px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.divider-line {
+    flex: 1;
+    height: 1px;
+    background-color: var(--color-linea-separador);
+}
+
+.divider-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1rem, 1.4vw, 1.25rem);
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    color: var(--color-primario-oscuro);
+    text-transform: uppercase;
+    text-align: center;
+    white-space: nowrap;
+    margin: 0;
+}
+
+/* ==========================================================================
+   GRILLA DE 4 TARJETAS EDITORIALES
+   ========================================================================== */
+.stories-grid {
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+.story-card-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    height: 100%;
+}
+
+.story-card {
+    background-color: var(--color-secundario-card);
+    border-radius: 12px;
+    padding: 1.6rem 1.4rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    min-height: 380px;
+    box-shadow: 0 4px 18px var(--color-sombra);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(216, 204, 192, 0.45);
+    transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.story-card-link:hover .story-card {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 32px rgba(54, 23, 13, 0.12);
+    border-color: rgba(14, 71, 197, 0.2);
+}
+
+/* Metadatos (Número 01, 02... y línea) */
+.card-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.card-number {
+    font-family: var(--font-italic-accent);
+    font-size: 1.65rem;
+    font-style: italic;
+    font-weight: 700;
+    color: var(--color-acento);
+    line-height: 1;
+}
+
+.card-line {
+    width: 32px;
+    height: 1px;
+    background-color: var(--color-primario);
+    opacity: 0.45;
+}
+
+/* Título y subtítulo de la tarjeta */
+.card-title {
+    font-family: var(--font-serif);
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--color-primario-oscuro);
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+    line-height: 1.15;
+}
+
+.card-subtitle {
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--color-texto-suave);
+    margin-bottom: 1.4rem;
+}
+
+/* Área de imagen con estilo collage */
+.card-image-wrap {
+    position: relative;
+    width: 100%;
+    height: 165px;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    background-color: #E7DDD1;
+}
+
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s ease;
+    display: block;
+}
+
+.story-card-link:hover .card-img {
+    transform: scale(1.06);
+}
+
+/* Acentos azules artesanales en las tarjetas (como en la referencia) */
+.card-blue-accent {
+    position: absolute;
+    background-color: var(--color-acento);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.accent-left {
+    bottom: -6px;
+    left: -4px;
+    width: 28px;
+    height: 38px;
+    clip-path: polygon(0% 20%, 80% 0%, 100% 90%, 20% 100%);
+}
+
+.accent-right {
+    top: -5px;
+    right: -4px;
+    width: 24px;
+    height: 32px;
+    clip-path: polygon(20% 0%, 100% 20%, 80% 100%, 0% 80%);
+}
+
+.accent-bottom {
+    bottom: -8px;
+    left: 4px;
+    width: 32px;
+    height: 28px;
+    clip-path: polygon(10% 0%, 90% 15%, 100% 100%, 0% 90%);
+}
+
+.accent-top {
+    top: -6px;
+    right: 8px;
+    width: 26px;
+    height: 34px;
+    clip-path: polygon(0% 10%, 100% 0%, 90% 100%, 10% 90%);
+}
+
+/* Detalle doodle / garabato en card 2 */
+.card-sketch-hatch {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 22px;
+    height: 22px;
+    border-left: 2px solid #2B1810;
+    border-bottom: 2px solid #2B1810;
+    transform: rotate(35deg);
+    opacity: 0.7;
+    z-index: 3;
+    pointer-events: none;
+}
+
+/* Flecha de acción al pie de la tarjeta */
+.card-footer-action {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-top: 0.25rem;
+}
+
+.card-arrow {
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--color-primario-oscuro);
+    transition: transform 0.25s ease, color 0.25s ease;
+    display: inline-block;
+}
+
+.story-card-link:hover .card-arrow {
+    transform: translateX(6px);
+    color: var(--color-acento);
+}
+
+/* ==========================================================================
+   ESTILOS PARA PÁGINAS SECUNDARIAS (ORIGEN, PRODUCCIÓN, VIAJE, PRESENTE)
+   ========================================================================== */
+.subpage-hero {
+    padding: 3rem 1.5rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--color-primario-oscuro);
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+}
+
+.back-link:hover {
+    color: var(--color-acento);
+    transform: translateX(-4px);
+}
+
+.subpage-header {
+    margin-bottom: 3rem;
+}
+
+.subpage-badge {
+    font-family: var(--font-italic-accent);
+    font-size: 2.2rem;
+    color: var(--color-acento);
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.subpage-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    color: var(--color-primario-oscuro);
+    letter-spacing: 0.02em;
+    margin-bottom: 0.75rem;
+}
+
+.subpage-lead {
+    font-family: var(--font-body);
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--color-texto-suave);
+    max-width: 750px;
+}
+
+.subpage-content-box {
+    background-color: var(--color-secundario-card);
+    border-radius: 16px;
+    padding: 3rem;
+    border: 1px solid rgba(216, 204, 192, 0.6);
+    box-shadow: 0 10px 30px var(--color-sombra);
+    margin-bottom: 4rem;
+}
+
+.subpage-image-wrapper {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 12px 28px rgba(50, 25, 15, 0.12);
+}
+
+.subpage-main-img {
+    width: 100%;
+    height: auto;
+    max-height: 480px;
+    object-fit: cover;
+    display: block;
+}
+
+.subpage-article-text {
+    font-size: 1.08rem;
+    line-height: 1.8;
+    color: #4D3B32;
+}
+
+.subpage-article-text p {
+    margin-bottom: 1.5rem;
+}
+
+.subpage-quote {
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    font-style: italic;
+    color: var(--color-primario-oscuro);
+    border-left: 3px solid var(--color-acento);
+    padding-left: 1.5rem;
+    margin: 2.5rem 0;
+}
+
+/* Navegación entre capítulos */
+.chapter-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--color-linea-separador);
+    padding-top: 2rem;
+    margin-top: 3rem;
+}
+
+.chapter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--color-primario-oscuro);
+    text-transform: uppercase;
+}
+
+.chapter-btn:hover {
+    color: var(--color-acento);
+}
+
+/* ==========================================================================
+   RESPONSIVIDAD Y MEDIA QUERIES
+   ========================================================================== */
+@media (max-width: 991.98px) {
+    .site-header {
+        padding: 1.25rem 1rem;
+    }
+
+    .header-inner {
+        flex-wrap: wrap;
+    }
+
+    .header-tagline {
+        display: none;
+    }
+
+    .main-nav {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        padding-top: 0.75rem;
+    }
+
+    .nav-list {
+        gap: 1.5rem;
+        justify-content: flex-start;
+    }
+
+    .hero-text-col {
+        padding-right: 0;
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-visual-col {
+        min-height: 440px;
+    }
+
+    .collage-wrapper {
+        height: 440px;
+    }
+
+    .collage-blue-block {
+        right: 40px;
+        width: 220px;
+        height: 320px;
+    }
+
+    .collage-cup-container {
+        right: 35px;
+        width: 260px;
+        height: 260px;
+    }
+
+    .collage-botanical {
+        width: 260px;
+        height: 340px;
+        left: 20px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .nav-list {
+        gap: 1.1rem;
+    }
+
+    .nav-link {
+        font-size: 0.75rem;
+    }
+
+    .hero-title {
+        font-size: 2.8rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.1rem;
+        letter-spacing: 0.2em;
+    }
+
+    .collage-wrapper {
+        height: 380px;
+    }
+
+    .collage-cup-container {
+        width: 220px;
+        height: 220px;
+        right: 15px;
+        top: 60px;
+    }
+
+    .collage-blue-block {
+        width: 180px;
+        height: 270px;
+        right: 20px;
+    }
+
+    .collage-botanical {
+        width: 220px;
+        height: 290px;
+        left: -10px;
+    }
+
+    .collage-stamp {
+        width: 90px;
+        height: 90px;
+        right: 10px;
+        bottom: 10px;
+    }
+
+    .collage-tape-note {
+        right: 0;
+        top: 20px;
+        padding: 0.4rem 0.75rem;
+    }
+
+    .tape-text {
+        font-size: 0.95rem;
+    }
+
+    .collage-handwritten-badge {
+        font-size: 1.1rem;
+        left: 170px;
+        top: 250px;
+    }
+
+    .divider-title {
+        white-space: normal;
+        font-size: 0.95rem;
+    }
+}
+
+/* AJUSTES DEL COLLAGE PRINCIPAL */
+
+/* Papel azul texturado */
+.collage-blue-block {
+    position: absolute;
+    top: 3%;
+    left: 24%;
+    width: 55%;
+    height: 94%;
+    object-fit: contain;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transform: rotate(-2deg);
+    z-index: 1;
+}
+
+/* Quitar el círculo exterior de la taza */
+.cup-saucer-outer {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+}
+
+/* Quitar el aro de sombra adicional */
+.cup-saucer-shadow {
+    display: none !important;
+}
+
+/* Hacer más visibles los granos */
+.bean-item {
+    width: 42px !important;
+    height: auto !important;
+    object-fit: contain;
+}
+
+/* Acercar la frase a la taza */
+.collage-handwritten-badge {
+    top: 75%;
+    left: 14%;
+    transform: rotate(-10deg);
+    z-index: 7;
+}
+
+/* AJUSTE FINAL: GRANOS Y FRASE */
+
+/* Granos de café más grandes */
+.bean-item {
+    width: 46px !important;
+    height: auto !important;
+    object-fit: contain;
+}
+
+/* Mover los granos de la derecha hacia la izquierda */
+.bean-group-2 {
+    transform: translateX(-25px) translateY(5px);
+}
+
+/* Acercar un poco los granos de la izquierda */
+.bean-group-1 {
+    transform: translateX(-12px) translateY(5px);
+}
+
+/* Acercar "MÁS QUE UNA BEBIDA" a la taza */
+.collage-handwritten-badge {
+    top: 72%;
+    left: 17%;
+    transform: rotate(-8deg);
+}
+
+
+/* AJUSTE FINAL DE ESPACIADO */
+
+/* Mantener la portada como está */
+.hero-section {
+    padding-bottom: 1rem;
+}
+
+/* Separador: conservar su posición y acercarlo a las tarjetas */
+.section-stories {
+    padding: 0 1.5rem;
+    margin-top: 0;
+}
+
+.stories-divider {
+    margin: 0 auto 20px;
+    transform: none;
+}
+
+/* ========================================
+   PÁGINA ORIGEN — COMPOSICIÓN EDITORIAL
+======================================== */
+
+.origen-page {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+    color: #4e2e1f;
+}
+
+/* Encabezado */
+
+.origen-heading {
+    min-height: 180px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    overflow: hidden;
+    padding: 1rem 1.5rem 1.5rem;
+    border-bottom: 1px solid rgba(78, 46, 31, 0.15);
+}
+
+.origen-heading-text {
+    position: relative;
+    z-index: 2;
+    max-width: 520px;
+}
+
+.origen-eyebrow,
+.origen-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.origen-eyebrow::after,
+.origen-heading-line {
+    content: "";
+    display: inline-block;
+    width: 52px;
+    height: 1px;
+    background: rgba(78, 46, 31, 0.35);
+}
+
+.origen-heading h1 {
+    margin: 0.5rem 0;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1;
+    font-weight: 600;
+}
+
+.origen-heading-text p {
+    margin: 0.8rem 0 0;
+    font-size: 0.95rem;
+}
+
+.origen-botanical {
+    position: absolute;
+    width: 230px;
+    height: 190px;
+    object-fit: contain;
+    top: -18px;
+    right: 22%;
+}
+
+.origen-stamp {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 112px;
+    width: 112px;
+    height: 112px;
+    border: 1px solid rgba(126, 91, 69, 0.6);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    color: #8b6a54;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.12em;
+    text-align: center;
+    transform: rotate(-10deg);
+}
+
+.stamp-symbol {
+    font-size: 2rem;
+    line-height: 1.2;
+}
+
+/* Tres bloques superiores */
+
+.origen-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.08fr 1fr;
+    gap: 1rem;
+    margin-top: 1.25rem;
+}
+
+.origen-info-card,
+.origen-landscape,
+.origen-table-card,
+.origen-featured-card {
+    min-width: 0;
+    margin: 0;
+    border: 1px solid rgba(116, 79, 57, 0.08);
+    border-radius: 5px;
+    background: rgba(224, 207, 188, 0.24);
+}
+
+.origen-info-card {
+    padding: 1.25rem;
+}
+
+.origen-info-card h2,
+.origen-table-card h2 {
+    margin: 0.8rem 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    line-height: 1.2;
+}
+
+.origen-info-card p {
+    margin: 0;
+    font-size: 0.83rem;
+    line-height: 1.8;
+}
+
+.origen-landscape {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.origen-landscape img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 210px;
+    object-fit: cover;
+}
+
+.origen-landscape figcaption,
+.origen-featured-card figcaption {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.72rem;
+    font-style: italic;
+}
+
+/* Tabla comparativa y foto destacada */
+
+.origen-bottom-grid {
+    display: grid;
+    grid-template-columns: 2.1fr 0.9fr;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.origen-table-card,
+.origen-featured-card {
+    padding: 1rem;
+}
+
+.origen-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.origen-card-heading .origen-heading-line {
+    flex: 1;
+    width: auto;
+}
+
+.origen-table-card h2 {
+    font-size: 1.45rem;
+    margin: 0.8rem 0 1rem;
+}
+
+.origen-facts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border: 1px solid rgba(116, 79, 57, 0.12);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.origen-fact {
+    min-width: 0;
+    padding: 0.8rem 0.65rem;
+    text-align: center;
+    border-right: 1px solid rgba(116, 79, 57, 0.12);
+}
+
+.origen-fact:last-child {
+    border-right: 0;
+}
+
+.origen-fact-icon {
+    display: block;
+    margin-bottom: 0.6rem;
+    color: #92725b;
+    font-size: 1.8rem;
+}
+
+.origen-fact h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.origen-fact p {
+    margin: 0;
+    font-size: 0.73rem;
+    line-height: 1.6;
+}
+
+.origen-featured-card img {
+    display: block;
+    width: 100%;
+    height: 155px;
+    margin-top: 0.8rem;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+/* Navegación inferior */
+
+.origen-page .chapter-nav {
+    margin-top: 2rem;
+}
+
+/* Adaptación para tablet y celular */
+
+@media (max-width: 850px) {
+    .origen-botanical {
+        right: 18%;
+        opacity: 0.6;
+    }
+
+    .origen-info-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .origen-landscape {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    .origen-landscape img {
+        height: 240px;
+    }
+
+    .origen-bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .origen-featured-card img {
+        height: 230px;
+    }
+}
+
+@media (max-width: 540px) {
+    .origen-page {
+        padding: 1rem 1rem 3rem;
+    }
+
+    .origen-heading {
+        min-height: 160px;
+        padding: 1rem 0.25rem;
+    }
+
+    .origen-heading h1 {
+        font-size: 2.5rem;
+    }
+
+    .origen-heading-text p {
+        max-width: 230px;
+        font-size: 0.85rem;
+    }
+
+    .origen-botanical {
+        width: 135px;
+        height: 135px;
+        top: 0;
+        right: 5%;
+        opacity: 0.35;
+    }
+
+    .origen-stamp {
+        display: none;
+    }
+
+    .origen-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .origen-landscape {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .origen-info-card {
+        padding: 1rem;
+    }
+
+    .origen-facts-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .origen-fact:nth-child(2) {
+        border-right: 0;
+    }
+
+    .origen-fact:nth-child(-n+2) {
+        border-bottom: 1px solid rgba(116, 79, 57, 0.12);
+    }
+}
+
+.origen-stamp,
+.origen-landscape figcaption,
+.origen-featured-card figcaption {
+    font-family: 'Caveat', cursive;
+}
+
+/* ==========================================
+   PAGINA 1 — ORIGEN DEL CAFÉ
+   Estilos exclusivos de esta página
+   ========================================== */
+
+.origen-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem 3rem;
+    color: #4e2e1f;
+}
+
+/* Encabezado */
+
+.origen-heading {
+    min-height: 180px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    overflow: hidden;
+    padding: 1rem 1.5rem 1.5rem;
+    border-bottom: 1px solid rgba(78, 46, 31, 0.15);
+}
+
+.origen-heading-text {
+    position: relative;
+    z-index: 2;
+    max-width: 520px;
+}
+
+.origen-eyebrow,
+.origen-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: var(--font-heading);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.origen-eyebrow::after,
+.origen-heading-line {
+    content: "";
+    display: inline-block;
+    width: 52px;
+    height: 1px;
+    background: rgba(78, 46, 31, 0.35);
+}
+
+.origen-heading h1 {
+    margin: 0.5rem 0;
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1;
+    font-weight: 600;
+}
+
+.origen-heading-text p {
+    margin: 0.8rem 0 0;
+    font-size: 0.95rem;
+}
+
+.origen-botanical {
+    position: absolute;
+    width: 230px;
+    height: 190px;
+    object-fit: contain;
+    top: -18px;
+    right: 22%;
+}
+
+.origen-stamp {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 112px;
+    width: 112px;
+    height: 112px;
+    border: 1px solid rgba(126, 91, 69, 0.6);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    color: #8b6a54;
+    font-family: var(--font-handwritten);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    text-align: center;
+    transform: rotate(-10deg);
+}
+
+.stamp-symbol {
+    font-size: 2rem;
+    line-height: 1.2;
+}
+
+/* Bloques de información */
+
+.origen-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.08fr 1fr;
+    gap: 1rem;
+    margin-top: 1.25rem;
+}
+
+.origen-info-card,
+.origen-landscape,
+.origen-table-card,
+.origen-featured-card {
+    min-width: 0;
+    margin: 0;
+    border: 1px solid rgba(116, 79, 57, 0.08);
+    border-radius: 5px;
+    background: rgba(224, 207, 188, 0.24);
+}
+
+.origen-info-card {
+    padding: 1.25rem;
+}
+
+.origen-info-card h2,
+.origen-table-card h2 {
+    margin: 0.8rem 0;
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    line-height: 1.2;
+}
+
+.origen-info-card p {
+    margin: 0;
+    font-size: 0.83rem;
+    line-height: 1.8;
+}
+
+.origen-landscape {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.origen-landscape img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 210px;
+    object-fit: cover;
+}
+
+.origen-landscape figcaption,
+.origen-featured-card figcaption {
+    padding: 0.6rem 0.8rem;
+    font-family: var(--font-handwritten);
+    font-size: 1rem;
+    font-style: normal;
+}
+
+/* Tabla comparativa y fotografía */
+
+.origen-bottom-grid {
+    display: grid;
+    grid-template-columns: 2.1fr 0.9fr;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.origen-table-card,
+.origen-featured-card {
+    padding: 1rem;
+}
+
+.origen-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.origen-card-heading .origen-heading-line {
+    flex: 1;
+    width: auto;
+}
+
+.origen-table-card h2 {
+    font-size: 1.45rem;
+    margin: 0.8rem 0 1rem;
+}
+
+.origen-facts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border: 1px solid rgba(116, 79, 57, 0.12);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.origen-fact {
+    min-width: 0;
+    padding: 0.8rem 0.65rem;
+    text-align: center;
+    border-right: 1px solid rgba(116, 79, 57, 0.12);
+}
+
+.origen-fact:last-child {
+    border-right: 0;
+}
+
+.origen-fact-icon {
+    display: block;
+    margin-bottom: 0.6rem;
+    color: #92725b;
+    font-size: 1.8rem;
+}
+
+.origen-fact h3 {
+    font-family: var(--font-serif);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.origen-fact p {
+    margin: 0;
+    font-size: 0.73rem;
+    line-height: 1.6;
+}
+
+.origen-featured-card img {
+    display: block;
+    width: 100%;
+    height: 155px;
+    margin-top: 0.8rem;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+/* Navegación inferior */
+
+.origen-page .chapter-nav {
+    margin-top: 2rem;
+}
+
+/* Adaptación para tablet */
+
+@media (max-width: 850px) {
+    .origen-botanical {
+        right: 18%;
+        opacity: 0.6;
+    }
+
+    .origen-info-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .origen-landscape {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    .origen-landscape img {
+        height: 240px;
+    }
+
+    .origen-bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .origen-featured-card img {
+        height: 230px;
+    }
+}
+
+/* Adaptación para celular */
+
+@media (max-width: 540px) {
+    .origen-page {
+        padding: 1rem 1rem 3rem;
+    }
+
+    .origen-heading {
+        min-height: 160px;
+        padding: 1rem 0.25rem;
+    }
+
+    .origen-heading h1 {
+        font-size: 2.5rem;
+    }
+
+    .origen-heading-text p {
+        max-width: 230px;
+        font-size: 0.85rem;
+    }
+
+    .origen-botanical {
+        width: 135px;
+        height: 135px;
+        top: 0;
+        right: 5%;
+        opacity: 0.35;
+    }
+
+    .origen-stamp {
+        display: none;
+    }
+
+    .origen-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .origen-landscape {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .origen-info-card {
+        padding: 1rem;
+    }
+
+    .origen-facts-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .origen-fact:nth-child(2) {
+        border-right: 0;
+    }
+
+    .origen-fact:nth-child(-n+2) {
+        border-bottom: 1px solid rgba(116, 79, 57, 0.12);
+    }
+}
+
+/* Sello integrado con la rama de cafeto */
+.origen-stamp-image {
+    position: relative;
+    z-index: 2;
+    display: block;
+    flex: 0 0 270px;
+    width: 270px;
+    height: 270px;
+    object-fit: contain;
+    margin-left: -3.5rem;
+    transform: translateY(-18px);
+}
+
+/* Adaptación para celular */
+@media (max-width: 540px) {
+    .origen-stamp-image {
+        display: none;
+    }
+}
+
+/* =========================================
+   PÁGINA 02 — PRODUCCIÓN
+========================================= */
+
+.produccion-page {
+    --produccion-ink: #4e2118;
+    --produccion-brown: #875b40;
+    --produccion-line: #dfd0bd;
+    --produccion-paper: #f5efe6;
+
+    width: 100%;
+    overflow: hidden;
+    color: var(--produccion-ink);
+}
+
+.produccion-page img {
+    display: block;
+    max-width: 100%;
+}
+
+.produccion-page h1,
+.produccion-page h2,
+.produccion-page p {
+    margin-top: 0;
+}
+
+.produccion-hero {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: center;
+    min-height: 330px;
+    padding: 42px 5.2%;
+    gap: 24px;
+    background: #eee2d3;
+    border-bottom: 1px solid var(--produccion-line);
+}
+
+.produccion-hero-copy {
+    position: relative;
+    z-index: 1;
+}
+
+.produccion-eyebrow,
+.produccion-etiqueta {
+    display: block;
+    margin-bottom: 16px;
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.produccion-hero h1 {
+    margin-bottom: 16px;
+    font-family: var(--font-serif);
+    font-size: clamp(2.8rem, 5.4vw, 5.6rem);
+    line-height: 0.91;
+    letter-spacing: -0.045em;
+}
+
+.produccion-hero-copy p {
+    max-width: 330px;
+    margin-bottom: 0;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+.produccion-hero-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    height: 290px;
+}
+
+.produccion-hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+
+/* RECORRIDO VISUAL */
+
+.produccion-proceso {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 8px;
+    padding: 28px 3.5%;
+    background: #f8f3eb;
+    border-bottom: 1px solid var(--produccion-line);
+}
+
+.proceso-item {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    text-align: center;
+}
+
+.proceso-numero {
+    margin-bottom: 8px;
+    font-family: var(--font-body);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+}
+
+.proceso-imagen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(70px, 8vw, 108px);
+    height: clamp(70px, 8vw, 108px);
+    margin-bottom: 13px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #e8d8c5;
+}
+
+.proceso-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.proceso-item h2 {
+    margin-bottom: 0;
+    font-family: var(--font-body);
+    font-size: clamp(0.53rem, 0.8vw, 0.7rem);
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    line-height: 1.4;
+}
+
+.proceso-flecha {
+    flex: 0 0 auto;
+    margin-top: 15px;
+    color: var(--produccion-brown);
+    font-size: 1.1rem;
+}
+
+
+/* BLOQUES EDITORIALES */
+
+.produccion-detalle {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    align-items: stretch;
+    margin: 28px 4%;
+    border: 1px solid var(--produccion-line);
+    border-radius: 4px;
+    overflow: hidden;
+    background: #f1e6d8;
+}
+
+.produccion-foto {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 330px;
+    padding: 20px;
+    background: #e6d7c4;
+}
+
+.produccion-foto img {
+    width: 100%;
+    height: 100%;
+    max-height: 370px;
+    object-fit: contain;
+}
+
+.produccion-pie {
+    margin: 8px 0 0;
+    font-family: var(--font-italic-accent);
+    font-size: 1.15rem;
+    font-style: italic;
+}
+
+.produccion-texto {
+    align-self: center;
+    padding: clamp(24px, 4vw, 56px);
+}
+
+.produccion-etiqueta {
+    margin-bottom: 15px;
+    color: var(--produccion-brown);
+    font-size: 0.64rem;
+}
+
+.produccion-texto h2,
+.produccion-cierre h2 {
+    margin-bottom: 20px;
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 3.3vw, 3.1rem);
+    line-height: 1.05;
+}
+
+.produccion-texto p {
+    margin-bottom: 20px;
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    line-height: 1.9;
+}
+
+.produccion-cita {
+    margin: 24px 0 0;
+    padding: 18px 0 0;
+    border-top: 1px solid var(--produccion-line);
+    font-family: var(--font-italic-accent);
+    font-size: 1.3rem;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+.produccion-detalle-invertida {
+    grid-template-columns: 1.05fr 0.95fr;
+}
+
+.produccion-detalle-invertida .produccion-foto {
+    order: 2;
+}
+
+.produccion-detalle-invertida .produccion-texto {
+    order: 1;
+}
+
+
+/* CIERRE */
+
+.produccion-cierre {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    min-height: 260px;
+    margin: 28px 4%;
+    padding: 24px 5%;
+    gap: 28px;
+    border-top: 1px solid var(--produccion-line);
+    border-bottom: 1px solid var(--produccion-line);
+    background: #eee2d3;
+}
+
+.produccion-cierre h2 {
+    margin-bottom: 0;
+}
+
+.produccion-cierre-imagen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 240px;
+}
+
+.produccion-cierre-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+/* NAVEGACIÓN INFERIOR */
+
+.produccion-page .chapter-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin: 32px 4% 0;
+    padding: 24px 0;
+    border-top: 1px solid var(--produccion-line);
+}
+
+.produccion-page .chapter-btn {
+    color: var(--produccion-ink);
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.produccion-page .chapter-btn:hover {
+    opacity: 0.65;
+}
+
+
+/* TABLET Y CELULAR */
+
+@media (max-width: 760px) {
+    .produccion-hero {
+        grid-template-columns: 1fr;
+        padding: 32px 6%;
+        gap: 10px;
+    }
+
+    .produccion-hero-image {
+        height: 230px;
+    }
+
+    .produccion-hero h1 {
+        font-size: clamp(3rem, 12vw, 4.8rem);
+    }
+
+    .produccion-proceso {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px 10px;
+        padding: 25px 5%;
+    }
+
+    .proceso-flecha {
+        display: none;
+    }
+
+    .proceso-imagen {
+        width: 82px;
+        height: 82px;
+    }
+
+    .proceso-item h2 {
+        font-size: 0.62rem;
+    }
+
+    .produccion-detalle,
+    .produccion-detalle-invertida {
+        grid-template-columns: 1fr;
+        margin: 22px 4%;
+    }
+
+    .produccion-detalle-invertida .produccion-foto,
+    .produccion-detalle-invertida .produccion-texto {
+        order: initial;
+    }
+
+    .produccion-foto {
+        min-height: 230px;
+        padding: 18px;
+    }
+
+    .produccion-foto img {
+        max-height: 300px;
+    }
+
+    .produccion-texto {
+        padding: 28px 24px;
+    }
+
+    .produccion-cierre {
+        grid-template-columns: 1fr;
+        padding: 28px 7%;
+        gap: 10px;
+    }
+
+    .produccion-cierre-imagen {
+        height: 200px;
+    }
+}
+
+@media (max-width: 420px) {
+    .produccion-proceso {
+        gap: 22px 6px;
+    }
+
+    .proceso-imagen {
+        width: 68px;
+        height: 68px;
+    }
+
+    .proceso-item h2 {
+        font-size: 0.54rem;
+        letter-spacing: 0.04em;
+    }
+
+    .produccion-page .chapter-nav {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* =========================================
+   PÁGINA 03 — VIAJE
+========================================= */
+
+.viaje-page {
+    --viaje-tinta: #4e2118;
+    --viaje-marron: #875b40;
+    --viaje-papel: #f5efe6;
+    --viaje-borde: #dfd0bd;
+
+    background: var(--viaje-papel);
+    color: var(--viaje-tinta);
+}
+
+.viaje-contenido {
+    width: 100%;
+    overflow: hidden;
+}
+
+.viaje-contenido img {
+    display: block;
+    max-width: 100%;
+}
+
+.viaje-contenido h1,
+.viaje-contenido h2,
+.viaje-contenido h3,
+.viaje-contenido p {
+    margin-top: 0;
+}
+
+
+/* PORTADA EDITORIAL */
+
+.viaje-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    align-items: center;
+    min-height: 360px;
+    padding: 38px 5%;
+    gap: 25px;
+    overflow: hidden;
+    background: #eee2d3;
+}
+
+.viaje-hero-texto {
+    position: relative;
+    z-index: 1;
+}
+
+.viaje-kicker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+}
+
+.viaje-linea {
+    width: 58px;
+    height: 1px;
+    background: var(--viaje-marron);
+}
+
+.viaje-hero h1 {
+    margin-bottom: 18px;
+    font-family: var(--font-serif);
+    font-size: clamp(2.8rem, 5.3vw, 5.4rem);
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+}
+
+.viaje-hero-texto>p {
+    max-width: 340px;
+    margin-bottom: 22px;
+    font-family: var(--font-body);
+    font-size: 0.84rem;
+    line-height: 1.8;
+}
+
+.viaje-explorar {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--viaje-tinta);
+    font-family: var(--font-body);
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+}
+
+.viaje-explorar span {
+    font-size: 1rem;
+}
+
+.viaje-explorar:hover {
+    opacity: 0.65;
+}
+
+.viaje-hero-imagen {
+    align-self: stretch;
+    min-height: 270px;
+    overflow: hidden;
+    border-radius: 3px;
+}
+
+.viaje-hero-imagen img {
+    width: 100%;
+    height: 100%;
+    min-height: 270px;
+    object-fit: cover;
+}
+
+.viaje-hero-numero {
+    position: absolute;
+    right: 5%;
+    bottom: 12px;
+    font-family: var(--font-body);
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+}
+
+
+/* INTRODUCCIÓN Y RECORRIDO */
+
+.viaje-recorrido {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 7%;
+    padding: 64px 7%;
+}
+
+.viaje-etiqueta {
+    display: block;
+    margin-bottom: 17px;
+    font-family: var(--font-body);
+    font-size: 0.64rem;
+    letter-spacing: 0.17em;
+    line-height: 1.6;
+}
+
+.viaje-seccion-intro h2,
+.viaje-cultura-titulo h2 {
+    margin-bottom: 18px;
+    font-family: var(--font-serif);
+    font-size: clamp(2.1rem, 3.7vw, 3.5rem);
+    line-height: 1.02;
+}
+
+.viaje-seccion-intro>p {
+    max-width: 390px;
+    margin-bottom: 0;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    line-height: 1.9;
+}
+
+.viaje-ruta {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.viaje-ruta::before {
+    position: absolute;
+    top: 13px;
+    bottom: 30px;
+    left: 17px;
+    width: 1px;
+    background: var(--viaje-borde);
+    content: "";
+}
+
+.viaje-parada {
+    position: relative;
+    display: grid;
+    grid-template-columns: 35px 1fr;
+    column-gap: 18px;
+    padding-bottom: 28px;
+}
+
+.viaje-parada-numero {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border: 1px solid #c4a88b;
+    border-radius: 50%;
+    background: var(--viaje-papel);
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+}
+
+.viaje-punto {
+    display: none;
+}
+
+.viaje-parada>div {
+    grid-column: 2;
+    grid-row: 1;
+    padding-top: 2px;
+}
+
+.viaje-parada-lugar {
+    display: block;
+    margin-bottom: 7px;
+    font-family: var(--font-body);
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+}
+
+.viaje-parada h3 {
+    margin-bottom: 8px;
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+}
+
+.viaje-parada p {
+    max-width: 430px;
+    margin-bottom: 0;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    line-height: 1.8;
+}
+
+
+/* CITA VISUAL */
+
+.viaje-cita-visual {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    min-height: 300px;
+    margin: 0 4px 35px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #eee2d3;
+}
+
+.viaje-cita-imagen {
+    min-height: 300px;
+    overflow: hidden;
+}
+
+.viaje-cita-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.viaje-cita-texto {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(24px, 4vw, 52px);
+}
+
+.viaje-cita-texto blockquote {
+    margin: 0;
+    font-family: var(--font-italic-accent);
+    font-size: clamp(1.3rem, 2.3vw, 2rem);
+    font-style: italic;
+    line-height: 1.4;
+}
+
+.viaje-linea-corta {
+    display: block;
+    width: 42px;
+    height: 1px;
+    margin-top: 22px;
+    background: var(--viaje-marron);
+}
+
+
+/* CULTURA CAFETERA */
+
+.viaje-cultura {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 7%;
+    margin: 0 7%;
+    padding: 30px 0 55px;
+    border-bottom: 1px solid var(--viaje-borde);
+}
+
+.viaje-cultura-titulo h2 {
+    max-width: 400px;
+}
+
+.viaje-cultura-texto {
+    align-self: center;
+}
+
+.viaje-cultura-texto p {
+    margin-bottom: 18px;
+    font-family: var(--font-body);
+    font-size: 0.87rem;
+    line-height: 1.9;
+}
+
+.viaje-cultura-texto p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* CIERRE PANORÁMICO */
+
+.viaje-cierre {
+    position: relative;
+    min-height: 300px;
+    margin: 35px 4px;
+    overflow: hidden;
+    background: #d8c4ad;
+}
+
+.viaje-cierre>img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.viaje-cierre::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+            rgba(39, 24, 16, 0.62),
+            rgba(39, 24, 16, 0.04));
+    content: "";
+}
+
+.viaje-cierre-texto {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 7%;
+    color: #ffffff;
+    transform: translateY(-50%);
+}
+
+.viaje-cierre-texto>span {
+    display: block;
+    margin-bottom: 14px;
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+}
+
+.viaje-cierre-texto h2 {
+    margin-bottom: 0;
+    color: #ffffff;
+    font-family: var(--font-serif);
+    font-size: clamp(2.3rem, 5vw, 4.5rem);
+    line-height: 0.98;
+}
+
+
+/* NAVEGACIÓN */
+
+.viaje-navegacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin: 0 4%;
+    padding: 24px 0;
+    border-top: 1px solid var(--viaje-borde);
+}
+
+.viaje-navegacion .chapter-btn {
+    color: var(--viaje-tinta);
+    font-family: var(--font-body);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.viaje-navegacion .chapter-btn:hover {
+    opacity: 0.65;
+}
+
+
+/* TABLET */
+
+@media (max-width: 760px) {
+    .viaje-hero {
+        grid-template-columns: 0.9fr 1.1fr;
+        min-height: 300px;
+        padding: 28px 4%;
+        gap: 15px;
+    }
+
+    .viaje-hero h1 {
+        font-size: clamp(2.4rem, 6.5vw, 3.7rem);
+    }
+
+    .viaje-hero-imagen,
+    .viaje-hero-imagen img {
+        min-height: 240px;
+    }
+
+    .viaje-recorrido {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 45px 7%;
+    }
+
+    .viaje-cita-visual {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .viaje-cultura {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+
+/* CELULAR */
+
+@media (max-width: 520px) {
+    .viaje-hero {
+        grid-template-columns: 1fr;
+        padding: 28px 6%;
+    }
+
+    .viaje-hero h1 {
+        font-size: clamp(3rem, 12vw, 4.2rem);
+    }
+
+    .viaje-hero-imagen,
+    .viaje-hero-imagen img {
+        min-height: 210px;
+    }
+
+    .viaje-hero-numero {
+        bottom: 8px;
+    }
+
+    .viaje-recorrido {
+        padding: 38px 7%;
+    }
+
+    .viaje-cita-visual {
+        grid-template-columns: 1fr;
+    }
+
+    .viaje-cita-imagen {
+        min-height: 210px;
+    }
+
+    .viaje-cita-texto {
+        padding: 28px 24px;
+    }
+
+    .viaje-cultura {
+        margin: 0 7%;
+        padding: 20px 0 35px;
+    }
+
+    .viaje-cierre {
+        min-height: 240px;
+    }
+
+    .viaje-navegacion {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+}
+
+
+
+/* =========================================
+   PÁGINA 04 — PRESENTE
+========================================= */
+
+.presente-page {
+    --presente-tinta: #4e2118;
+    --presente-marron: #875b40;
+    --presente-papel: #f5efe6;
+    --presente-borde: #e4d5c4;
+
+    background: var(--presente-papel);
+    color: var(--presente-tinta);
+}
+
+.presente-contenido {
+    width: 100%;
+    overflow: hidden;
+}
+
+.presente-contenido img {
+    display: block;
+    max-width: 100%;
+}
+
+.presente-contenido h1,
+.presente-contenido h2,
+.presente-contenido p {
+    margin-top: 0;
+}
+
+
+/* PORTADA */
+
+.presente-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 0.78fr 1.22fr;
+    align-items: center;
+    min-height: 300px;
+    margin: 0 4px;
+    overflow: hidden;
+    background: #eee2d3;
+    border-radius: 4px;
+}
+
+.presente-hero-texto {
+    position: relative;
+    z-index: 2;
+    padding: 30px 0 30px 26px;
+}
+
+.presente-kicker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 13px;
+    font-family: var(--font-body);
+    font-size: 0.66rem;
+    letter-spacing: 0.19em;
+}
+
+.presente-kicker-linea {
+    display: block;
+    width: 74px;
+    height: 1px;
+    background: var(--presente-marron);
+}
+
+.presente-hero h1 {
+    margin-bottom: 10px;
+    font-family: var(--font-serif);
+    font-size: clamp(3rem, 6vw, 5.6rem);
+    line-height: 0.86;
+    letter-spacing: -0.045em;
+}
+
+.presente-hero-texto>p {
+    margin-bottom: 0;
+    font-family: var(--font-italic-accent);
+    font-size: clamp(1.05rem, 1.8vw, 1.5rem);
+    font-style: italic;
+    line-height: 1.12;
+}
+
+.presente-hero-foto {
+    position: relative;
+    align-self: stretch;
+    min-height: 300px;
+    overflow: hidden;
+}
+
+.presente-hero-foto::before {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 20%;
+    background: linear-gradient(90deg,
+            #eee2d3 0%,
+            rgba(238, 226, 211, 0) 100%);
+    content: "";
+    pointer-events: none;
+}
+
+.presente-hero-foto>img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+    object-position: center;
+}
+
+.presente-hero-cita {
+    position: absolute;
+    z-index: 2;
+    top: 32%;
+    right: 5%;
+    margin-bottom: 0;
+    font-family: var(--font-italic-accent);
+    font-size: clamp(0.9rem, 1.4vw, 1.2rem);
+    font-style: italic;
+    line-height: 1.15;
+}
+
+.presente-hero-cita::after {
+    display: block;
+    width: 35px;
+    height: 1px;
+    margin-top: 14px;
+    background: var(--presente-marron);
+    content: "";
+}
+
+
+/* TARJETAS DE DATOS */
+
+.presente-datos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 8px 4px 20px;
+}
+
+.presente-tarjeta {
+    min-width: 0;
+    padding: 20px 20px 22px;
+    background: #f0e5d8;
+    border: 1px solid rgba(125, 87, 62, 0.07);
+    border-radius: 6px;
+}
+
+.presente-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 14px;
+    border-radius: 50%;
+    background: #e3cdb6;
+    color: var(--presente-marron);
+}
+
+.presente-icono svg {
+    width: 31px;
+    height: 31px;
+}
+
+.presente-numero {
+    display: block;
+    margin-bottom: 13px;
+    font-family: var(--font-body);
+    font-size: 0.64rem;
+    letter-spacing: 0.15em;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+.presente-tarjeta h2 {
+    margin-bottom: 8px;
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    line-height: 1.1;
+}
+
+.presente-tarjeta p {
+    margin-bottom: 0;
+    font-family: var(--font-body);
+    font-size: 0.79rem;
+    line-height: 1.7;
+}
+
+
+/* PAISAJE */
+
+.presente-paisaje {
+    display: grid;
+    grid-template-columns: 1.4fr 0.6fr;
+    min-height: 210px;
+    margin: 0 4px 30px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: #eee2d3;
+}
+
+.presente-paisaje-foto {
+    min-width: 0;
+    min-height: 210px;
+}
+
+.presente-paisaje-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.presente-paisaje-texto {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 24px;
+}
+
+.presente-paisaje-texto blockquote {
+    margin: 0;
+    font-family: var(--font-italic-accent);
+    font-size: clamp(1rem, 1.6vw, 1.35rem);
+    font-style: italic;
+    line-height: 1.2;
+}
+
+.presente-cita-linea {
+    display: block;
+    width: 38px;
+    height: 1px;
+    margin-top: 17px;
+    background: var(--presente-marron);
+}
+
+
+/* ARTÍCULO COMPLEMENTARIO */
+
+.presente-articulo {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 40px;
+    margin: 36px 5% 40px;
+    padding-top: 28px;
+    border-top: 1px solid var(--presente-borde);
+}
+
+.presente-articulo-titulo h2 {
+    max-width: 360px;
+    margin-bottom: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 3.3vw, 3.1rem);
+    line-height: 1.05;
+}
+
+.presente-articulo-texto p {
+    margin-bottom: 22px;
+    font-family: var(--font-body);
+    font-size: 0.87rem;
+    line-height: 1.9;
+}
+
+.presente-articulo-texto blockquote {
+    margin: 24px 0;
+    padding: 4px 0 4px 18px;
+    border-left: 2px solid #b89a7d;
+    font-family: var(--font-italic-accent);
+    font-size: 1.35rem;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+
+/* NAVEGACIÓN */
+
+.presente-navegacion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 0 4%;
+    padding: 24px 0;
+    border-top: 1px solid var(--presente-borde);
+}
+
+.presente-navegacion .chapter-btn {
+    color: var(--presente-tinta);
+    font-family: var(--font-body);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.presente-navegacion .chapter-btn:hover {
+    opacity: 0.65;
+}
+
+
+/* TABLET */
+
+@media (max-width: 760px) {
+    .presente-hero {
+        grid-template-columns: 0.85fr 1.15fr;
+        min-height: 250px;
+    }
+
+    .presente-hero-texto {
+        padding-left: 18px;
+    }
+
+    .presente-hero-foto {
+        min-height: 250px;
+    }
+
+    .presente-hero h1 {
+        font-size: clamp(2.7rem, 7vw, 4rem);
+    }
+
+    .presente-hero-cita {
+        right: 4%;
+        font-size: 0.85rem;
+    }
+
+    .presente-datos {
+        gap: 9px;
+    }
+
+    .presente-tarjeta {
+        padding: 15px 13px;
+    }
+
+    .presente-icono {
+        width: 46px;
+        height: 46px;
+    }
+
+    .presente-tarjeta h2 {
+        font-size: 1.05rem;
+    }
+
+    .presente-tarjeta p {
+        font-size: 0.74rem;
+    }
+
+    .presente-paisaje {
+        grid-template-columns: 1.2fr 0.8fr;
+    }
+
+    .presente-paisaje-texto {
+        padding: 16px;
+    }
+
+    .presente-articulo {
+        gap: 24px;
+    }
+}
+
+
+/* CELULAR */
+
+@media (max-width: 520px) {
+    .presente-hero {
+        grid-template-columns: 1fr;
+        min-height: initial;
+    }
+
+    .presente-hero-texto {
+        padding: 25px 20px 15px;
+    }
+
+    .presente-hero h1 {
+        font-size: clamp(3.5rem, 15vw, 4.8rem);
+    }
+
+    .presente-hero-foto {
+        min-height: 220px;
+    }
+
+    .presente-hero-foto::before {
+        width: 10%;
+    }
+
+    .presente-hero-cita {
+        top: auto;
+        right: 15px;
+        bottom: 20px;
+        font-size: 0.95rem;
+    }
+
+    .presente-datos {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin: 10px 8px 20px;
+    }
+
+    .presente-tarjeta {
+        display: grid;
+        grid-template-columns: 52px 1fr;
+        align-items: center;
+        column-gap: 12px;
+        padding: 16px;
+    }
+
+    .presente-icono {
+        grid-row: 1 / span 2;
+        margin-bottom: 0;
+    }
+
+    .presente-tarjeta .presente-numero {
+        align-self: end;
+        margin-bottom: 5px;
+    }
+
+    .presente-tarjeta h2 {
+        margin-bottom: 0;
+    }
+
+    .presente-tarjeta p {
+        grid-column: 2;
+        margin-top: 8px;
+    }
+
+    .presente-paisaje {
+        grid-template-columns: 1fr;
+        margin: 0 8px 25px;
+    }
+
+    .presente-paisaje-foto {
+        min-height: 180px;
+    }
+
+    .presente-paisaje-texto {
+        padding: 24px;
+    }
+
+    .presente-articulo {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin: 28px 7% 32px;
+    }
+
+    .presente-articulo-titulo h2 {
+        font-size: 2.4rem;
+    }
+
+    .presente-navegacion {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+}
+
+
+/* =========================================
+   FOOTER GENERAL — CAFÉ
+========================================= */
+
+.site-footer {
+    --footer-tinta: #4e2e1f;
+    --footer-marron: #8a6a50;
+    --footer-borde: #d8c5b2;
+    --footer-fondo: #f5ede3;
+
+    padding: 35px 2.3% 25px;
+    background: var(--footer-fondo);
+    color: var(--footer-tinta);
+    overflow: hidden;
+}
+
+.footer-encabezado {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Ocultar las dos líneas decorativas del encabezado */
+.footer-linea-superior,
+.footer-linea {
+    display: none;
+}
+
+.footer-encabezado h2 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    line-height: 1;
+}
+
+.footer-encabezado>p {
+    margin: 9px 0 14px;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    letter-spacing: 0.24em;
+}
+
+
+/* CONTENEDOR PRINCIPAL */
+
+.footer-contenedor {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr 1.3fr 0.9fr;
+    border: 1px solid var(--footer-borde);
+}
+
+.footer-ilustracion,
+.footer-columna {
+    min-width: 0;
+    padding: 24px;
+}
+
+.footer-ilustracion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.footer-ilustracion img {
+    display: block;
+    width: 100%;
+    max-width: 240px;
+    height: 155px;
+    object-fit: contain;
+    object-position: center;
+}
+
+.footer-columna {
+    position: relative;
+    margin: 23px 0;
+    border-left: 1px solid var(--footer-borde);
+}
+
+.footer-columna h3 {
+    margin: 0 0 15px;
+    font-family: var(--font-body);
+    font-size: 0.63rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+}
+
+.footer-navegacion {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-navegacion a {
+    color: var(--footer-tinta);
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-decoration: none;
+}
+
+.footer-navegacion a:hover,
+.footer-contacto a:hover {
+    text-decoration: underline;
+}
+
+
+/* CONTACTO */
+
+.footer-contacto p {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0 0 10px;
+    font-family: var(--font-body);
+    font-size: 0.73rem;
+    line-height: 1.5;
+}
+
+.footer-icono {
+    display: inline-flex;
+    flex: 0 0 18px;
+    justify-content: center;
+    color: var(--footer-tinta);
+    font-size: 1.1rem;
+    line-height: 1.1;
+}
+
+.footer-contacto a {
+    color: inherit;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+
+/* REDES SOCIALES */
+
+.footer-redes-links {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.footer-redes-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 31px;
+    height: 31px;
+    border: 1px solid var(--footer-tinta);
+    border-radius: 50%;
+    color: var(--footer-tinta);
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+}
+
+.footer-redes-links a:hover {
+    background: var(--footer-tinta);
+    color: var(--footer-fondo);
+}
+
+
+/* BANDA INFERIOR */
+
+.footer-inferior {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px 18px;
+    border-top: 1px solid var(--footer-borde);
+}
+
+.footer-inferior>p,
+.footer-frase p {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 0.58rem;
+    letter-spacing: 0.14em;
+}
+
+.footer-frase {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.footer-frase>span {
+    display: block;
+    width: 45px;
+    height: 1px;
+    background: var(--footer-marron);
+}
+
+
+/* TABLET */
+
+@media (max-width: 850px) {
+    .footer-contenedor {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-ilustracion {
+        border-bottom: 1px solid var(--footer-borde);
+    }
+
+    .footer-navegacion {
+        border-bottom: 1px solid var(--footer-borde);
+    }
+
+    .footer-contacto {
+        border-left: 0;
+    }
+
+    .footer-columna {
+        padding: 22px;
+    }
+}
+
+
+/* CELULAR */
+
+@media (max-width: 520px) {
+    .site-footer {
+        padding: 28px 12px 18px;
+    }
+
+    .footer-encabezado {
+        margin-bottom: 22px;
+    }
+
+    .footer-encabezado>p {
+        font-size: 0.65rem;
+        letter-spacing: 0.15em;
+    }
+
+    .footer-contenedor {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-ilustracion {
+        grid-column: 1 / -1;
+        min-height: 145px;
+    }
+
+    .footer-ilustracion img {
+        height: 125px;
+    }
+
+    .footer-columna {
+        margin: 0;
+        padding: 20px 13px;
+        border-bottom: 1px solid var(--footer-borde);
+    }
+
+    .footer-navegacion {
+        border-left: 0;
+    }
+
+    .footer-contacto {
+        border-left: 1px solid var(--footer-borde);
+    }
+
+    .footer-redes {
+        grid-column: 1 / -1;
+        border-left: 0;
+        border-bottom: 0;
+    }
+
+    .footer-inferior {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 16px 12px;
+    }
+
+    .footer-frase {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .footer-frase>span {
+        flex: 0 0 25px;
+        margin-top: 5px;
+    }
+
+    .footer-inferior>p,
+    .footer-frase p {
+        font-size: 0.55rem;
+        line-height: 1.6;
+    }
+}
+
+/* =========================================
+   MENÚ HAMBURGUESA — SOLO CELULARES
+========================================= */
+
+.menu-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    padding: 9px;
+    background: transparent;
+    border: 1px solid var(--color-linea-separador);
+    border-radius: 50%;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    z-index: 110;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 19px;
+    height: 2px;
+    background-color: var(--color-primario);
+    border-radius: 2px;
+    transition: 0.25s ease;
+}
+
+@media (max-width: 575.98px) {
+
+    .header-inner {
+        position: relative;
+        flex-wrap: nowrap;
+        gap: 10px;
+    }
+
+    .menu-toggle {
+        display: flex;
+        margin-left: auto;
+        flex-shrink: 0;
+    }
+
+    .main-nav {
+        display: none;
+        position: absolute;
+        top: calc(100% + 12px);
+        left: 0;
+        right: 0;
+        width: 100%;
+        padding: 15px;
+        background-color: var(--color-secundario);
+        border: 1px solid var(--color-linea-separador);
+        border-radius: 10px;
+        box-shadow: 0 8px 20px rgba(54, 23, 13, 0.12);
+        z-index: 105;
+    }
+
+    .main-nav.is-open {
+        display: flex;
+    }
+
+    .nav-list {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .nav-list li {
+        width: 100%;
+    }
+
+    .nav-link {
+        display: block;
+        padding: 12px 8px;
+        font-size: 0.78rem;
+        border-bottom: 1px solid var(--color-linea-separador);
+    }
+
+    .nav-list li:last-child .nav-link {
+        border-bottom: none;
+    }
+}
+
+/* ==========================================================================
+   FORMULARIO DE CONTACTO — PRESENTE
+   ========================================================================== */
+.presente-contacto {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: clamp(30px, 5vw, 72px);
+    margin: 42px 4% 48px;
+    padding: clamp(28px, 4vw, 54px);
+    background: #eee2d3;
+    border: 1px solid rgba(125, 87, 62, 0.12);
+    border-radius: 5px;
+}
+.presente-contacto-intro { align-self: start; padding-top: 5px; }
+.presente-contacto-intro h2 { margin: 12px 0 18px; font-family: var(--font-serif); font-size: clamp(2rem, 3.4vw, 3.25rem); line-height: 1.08; }
+.presente-contacto-intro p { max-width: 360px; margin: 0; font-family: var(--font-body); font-size: 0.9rem; line-height: 1.85; }
+.presente-contacto-form .form-label { margin-bottom: 9px; color: var(--presente-tinta); font-family: var(--font-body); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.presente-contacto-form .form-control, .presente-contacto-form .form-select { min-height: 48px; padding: 12px 14px; color: var(--presente-tinta); background-color: #faf6f0; border: 1px solid #d5c3b1; border-radius: 3px; font-family: var(--font-body); font-size: 0.85rem; box-shadow: none; }
+.presente-contacto-form textarea.form-control { min-height: 150px; resize: vertical; }
+.presente-contacto-form .form-control::placeholder { color: #9b8776; opacity: 0.8; }
+.presente-contacto-form .form-control:focus, .presente-contacto-form .form-select:focus { border-color: var(--presente-marron); box-shadow: 0 0 0 0.18rem rgba(78, 46, 31, 0.12); }
+.presente-contacto-submit { display: flex; justify-content: flex-end; }
+.presente-contacto-btn { display: inline-flex; align-items: center; gap: 24px; padding: 14px 22px; color: #f5efe6; background: var(--color-acento); border: 1px solid var(--color-acento); border-radius: 2px; font-family: var(--font-body); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; transition: background 0.2s ease, color 0.2s ease; }
+.presente-contacto-btn:hover, .presente-contacto-btn:focus-visible { color: var(--color-acento); background: transparent; }
+ .presente-contacto-overlay { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(28, 24, 21, 0.58); backdrop-filter: blur(5px); }
+.presente-contacto-overlay[hidden] { display: none !important; }
+.presente-contacto-exito { width: min(100%, 680px); text-align: center; padding: clamp(36px, 6vw, 64px) clamp(24px, 5vw, 56px); border: 1px solid rgba(125, 87, 62, 0.12); border-radius: 18px; background: #f4eee5; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.2); animation: contacto-modal-aparece 0.28s ease-out both; }
+.presente-contacto-exito h2 { margin: 0 0 22px; font-family: var(--font-serif); color: var(--presente-tinta); font-size: clamp(2rem, 5vw, 3.35rem); line-height: 1.12; }
+.presente-contacto-exito p { margin: 0 auto 32px; font-family: var(--font-body); color: var(--presente-tinta); font-size: clamp(0.9rem, 2vw, 1.08rem); line-height: 1.85; }
+.presente-contacto-volver { display: inline-flex; align-items: center; justify-content: center; min-width: 230px; padding: 16px 28px; border: 1px solid var(--color-acento); border-radius: 999px; background: var(--color-acento); color: #f5efe6; text-decoration: none; font-family: var(--font-body); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; transition: background 0.2s ease, color 0.2s ease; }
+.presente-contacto-volver:hover, .presente-contacto-volver:focus-visible { background: transparent; color: var(--color-acento); }
+@keyframes contacto-modal-aparece { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .presente-contacto-exito { animation: none; } }
+@media (max-width: 760px) {
+    .presente-contacto { grid-template-columns: 1fr; gap: 28px; margin: 32px 4% 38px; padding: 26px 22px; }
+    .presente-contacto-intro h2 { font-size: clamp(2rem, 8vw, 2.7rem); }
+    .presente-contacto-submit { justify-content: stretch; }
+    .presente-contacto-btn { justify-content: space-between; width: 100%; }
+}
